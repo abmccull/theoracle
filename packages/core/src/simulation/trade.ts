@@ -106,19 +106,12 @@ export function processTradeOffers(state: GameState): { state: GameState; events
   const seed = state.worldSeed + state.clock.month * 37 + state.clock.year * 397;
   const offerCount = 2 + (hash(seed) > 0.5 ? 1 : 0); // 2 or 3 offers
 
-  let newOffers: TradeOffer[] = [];
-  let feedItems: EventFeedItem[] = [];
+  const newOffers: TradeOffer[] = [];
+  const feedItems: EventFeedItem[] = [];
   let idCounter = state.nextId;
 
-  // Remove expired offers (older than 30 days)
-  const currentOffers = state.tradeOffers.filter(
-    (offer) => {
-      // Keep offers from this month (created within last 30 days roughly)
-      const offerAge = state.clock.day - parseInt(offer.id.replace(/[^0-9]/g, "").slice(-4) || "0", 10);
-      // Simple approach: keep only current month's offers, clear old ones
-      return false; // Clear all old offers each month
-    }
-  );
+  // Monthly refresh replaces the previous offer slate.
+  const currentOffers = state.tradeOffers.filter(() => false);
 
   for (let i = 0; i < offerCount; i++) {
     const factionIndex = Math.floor(hash(seed + i * 17) * factionIds.length);

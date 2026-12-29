@@ -15,11 +15,8 @@ import { selectCityProsperity, selectVisitorStatus } from "../src/selectors";
 import type {
   BuildingInstance,
   CityProsperity,
-  CityTier,
   FactionId,
-  FactionState,
   GameState,
-  OracleImpactEvent,
   ResourceId
 } from "../src/state/gameState";
 

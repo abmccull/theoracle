@@ -2063,8 +2063,8 @@ export function updateFactionMemory(
   success: boolean
 ): FactionState {
   const mem = faction.memory ?? defaultMemory();
-  let consecutiveSuccesses = success ? mem.consecutiveSuccesses + 1 : 0;
-  let consecutiveFailures = success ? 0 : mem.consecutiveFailures + 1;
+  const consecutiveSuccesses = success ? mem.consecutiveSuccesses + 1 : 0;
+  const consecutiveFailures = success ? 0 : mem.consecutiveFailures + 1;
   let trustState: FactionTrustState = "neutral";
 
   if (consecutiveSuccesses >= 3) {

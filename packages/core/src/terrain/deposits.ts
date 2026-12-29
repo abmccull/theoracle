@@ -13,7 +13,7 @@
 import { buildingDefs } from "@the-oracle/content";
 import type { TerrainDepositType } from "@the-oracle/content";
 import type { Coord, GameEvent, GameState, Season, TerrainDeposit } from "../state/gameState";
-import { generateTileTerrain, type TerrainType } from "./generate";
+import type { TerrainType } from "./generate";
 
 // ── Deposit Defaults ──
 
@@ -194,8 +194,6 @@ const FERTILE_SOIL_RECOVERY: Record<Season, number> = {
   Autumn: 1.0
 };
 
-/** Timber regrowth stage thresholds (days since depletion). */
-const TIMBER_REGROWTH_THRESHOLDS = [0, 30, 60, 90] as const;
 const TIMBER_FULL_REGROWTH_DAY = 120;
 const TIMBER_PASSIVE_REGEN = 0.1;
 

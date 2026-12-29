@@ -337,6 +337,8 @@ export function OracleHud({
                 id={`speed-${speed}`}
                 onClick={() => dispatch.onSetSpeed(speed as 0 | 1 | 2 | 3)}
                 type="button"
+                aria-label={speed === 0 ? "Pause simulation" : `Set simulation speed to ${speed}x`}
+                aria-pressed={state.clock.speed === speed}
               >
                 {speed === 0 ? "||" : `${speed}x`}
               </button>

@@ -10,7 +10,6 @@ import {
   isPriestOnPilgrimage
 } from "../src/simulation/events";
 import {
-  advanceCampaignState,
   syncCampaignState,
   ensureMilestones,
   checkBuildingMilestones,
@@ -19,10 +18,10 @@ import {
 } from "../src/state/campaign";
 import {
   getGamePhase,
-  getPacingModifier,
-  getDisasterProbabilityModifier
+  getPacingModifier
 } from "../src/simulation/eventChains";
-import type { GameState, FactionState, FactionId, CampaignState, ProgressionMilestones } from "../src/state/gameState";
+import type { AgeId } from "@the-oracle/content";
+import type { GameState, FactionId } from "../src/state/gameState";
 
 // ── Helper Factories ──
 
@@ -81,35 +80,14 @@ function withFactionCredibility(state: GameState, factionId: FactionId, credibil
   };
 }
 
-function withAge(state: GameState, ageId: string): GameState {
+function withAge(state: GameState, ageId: AgeId): GameState {
   return {
     ...state,
     age: {
-      currentAgeId: ageId as any,
+      currentAgeId: ageId,
       currentAgeIndex: 0,
-      ageHistory: [{ ageId: ageId as any, startYear: 1, startDay: 1 }],
+      ageHistory: [{ ageId, startYear: 1, startDay: 1 }],
       lastAgeCheckYear: 1
-    }
-  };
-}
-
-function withYear(state: GameState, year: number): GameState {
-  return {
-    ...state,
-    clock: { ...state.clock, year }
-  };
-}
-
-function withMilestones(state: GameState, milestones: Partial<ProgressionMilestones>): GameState {
-  return {
-    ...state,
-    campaign: {
-      ...state.campaign,
-      milestones: {
-        buildingMilestones: milestones.buildingMilestones ?? [],
-        factionTrustMilestones: milestones.factionTrustMilestones ?? [],
-        ageMilestones: milestones.ageMilestones ?? []
-      }
     }
   };
 }

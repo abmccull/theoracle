@@ -4,7 +4,6 @@ import { createInitialState } from "../src/state/initialState";
 import { checkAchievements, advanceHubris, createInitialAchievementProgress } from "../src/simulation/achievements";
 import { reduceCommand } from "../src/reducers";
 import type { GameState, AchievementProgress } from "../src/state/gameState";
-import type { BurdenId } from "../src/state/lineage";
 
 function stateWithAchievements(overrides?: Partial<AchievementProgress>): GameState {
   const state = createInitialState();

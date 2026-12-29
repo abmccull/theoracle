@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import { techDefs, techDefById } from "@the-oracle/content";
-import type { TechId } from "@the-oracle/content";
 import { createInitialState } from "../src/state/initialState";
 import { reduceCommand } from "../src/reducers";
 import { runSimulationTick } from "../src/simulation/updateDay";
@@ -125,7 +124,7 @@ describe("Research System", () => {
   });
 
   it("initializes research state on first StartResearchCommand", () => {
-    let state = createInitialState();
+    const state = createInitialState();
     // No research state initially
     expect(state.research).toBeUndefined();
 
@@ -150,9 +149,6 @@ describe("Research System", () => {
   it("production bonus tech increases recipe output", () => {
     // refined_incense gives +20% to incense_workshop blend-incense recipe
     let state = createInitialState();
-
-    // Run 10 ticks without tech to get baseline
-    const baseResult = runSimulationTick(state, 10);
 
     // Now with tech completed
     state = withResearch(state, {

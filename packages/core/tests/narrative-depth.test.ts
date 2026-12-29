@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import {
   characterArcDefs,
-  characterArcDefById,
   envoyDialogues,
   factionDefs
 } from "@the-oracle/content";
@@ -10,7 +9,7 @@ import type { BranchCondition, FactionId } from "@the-oracle/content";
 import { createInitialState } from "../src/state/initialState";
 import { advanceCharacterArcs, checkBranchCondition } from "../src/simulation/characters";
 import { applyAdvisorPersonality } from "../src/simulation/events";
-import type { GameState, CharacterArc, AdvisorMessage, NamedCharacterState } from "../src/state/gameState";
+import type { GameState, CharacterArc, AdvisorMessage } from "../src/state/gameState";
 
 // ── N1.1: Character Arc Stage Narratives ──
 

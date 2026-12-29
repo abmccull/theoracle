@@ -1,4 +1,4 @@
-import type { DomainTag, EventFeedItem, FactionId, GameState, ProphecyRecord } from "../state/gameState";
+import type { DomainTag, FactionId, GameState, ProphecyRecord } from "../state/gameState";
 import type {
   ProphecyArc,
   ProphecyArcMilestone,

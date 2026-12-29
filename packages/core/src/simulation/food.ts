@@ -3,7 +3,6 @@ import { buildingDefs } from "@the-oracle/content";
 import type {
   BuildingInstance,
   EventFeedItem,
-  GameEvent,
   GameState,
   ResourceId,
   WalkerInstance
@@ -85,7 +84,7 @@ function tryConsumeFood(
 
 export function processFoodConsumption(
   state: GameState,
-  events: GameEvent[]
+  _events: readonly unknown[] = []
 ): GameState {
   // Mutable copies we will fold back immutably at the end.
   const buildingMap = new Map<string, BuildingInstance>(

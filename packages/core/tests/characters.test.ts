@@ -5,7 +5,7 @@ import { normalizeCharactersState } from "../src/state/characters";
 import { createInitialState } from "../src/state/initialState";
 import { advancePriestExperience } from "../src/simulation/priests";
 import { advanceCharacterArcs } from "../src/simulation/characters";
-import type { GameState, PriestState, NamedCharacterState, CharacterArc } from "../src/state/gameState";
+import type { GameState, NamedCharacterState, CharacterArc } from "../src/state/gameState";
 
 describe("recurring characters", () => {
   it("seeds a deterministic recurring roster from world and origin context", () => {

@@ -15,10 +15,6 @@ type PinnableTooltipProps = {
   placement?: "bottom" | "right";
 };
 
-type PinnedEntry = {
-  id: number;
-};
-
 const MAX_PINNED = 2;
 let nextTooltipId = 1;
 

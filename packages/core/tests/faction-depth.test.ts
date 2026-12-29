@@ -234,7 +234,6 @@ describe("F1.2 — Faction Economy Integration", () => {
       relations: { athens: 55, sparta: 10, thebes: 10, miletus: 10, macedon: 10 }
     });
 
-    const goldBefore = state.resources.gold.amount;
     const result = advancePoliticalClimate(state);
 
     // The alliance bonus should add gold (unique allies * 2)

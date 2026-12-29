@@ -620,7 +620,7 @@ export function advanceEspionage(state: GameState): GameState {
   }
 
   // Prophecy interaction flags from newly resolved operations
-  let falseOmenTargets = [...(espionage.falseOmenTargets ?? [])];
+  const falseOmenTargets = [...(espionage.falseOmenTargets ?? [])];
   let oracleProtectionActive = espionage.oracleProtectionActive ?? false;
   const advisorMessages = [...state.advisorMessages];
 

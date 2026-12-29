@@ -3,9 +3,7 @@ import type {
   EventFeedItem,
   FactionId,
   GameState,
-  Loan,
   MarketState,
-  PatronContract,
   ResourceId
 } from "../state/gameState";
 
@@ -38,7 +36,7 @@ export function updateMarketPrices(state: GameState): GameState {
   const market = state.market ?? createInitialMarketState();
   const factions = state.factions;
   const nextId = state.nextId;
-  let feedItems: EventFeedItem[] = [];
+  const feedItems: EventFeedItem[] = [];
   let idCounter = nextId;
 
   const supplyPressure: Partial<Record<ResourceId, number>> = {};
@@ -123,7 +121,7 @@ export function advancePatronContracts(state: GameState): GameState {
 
   let resources = state.resources;
   let factions = state.factions;
-  let feedItems: EventFeedItem[] = [];
+  const feedItems: EventFeedItem[] = [];
   let idCounter = state.nextId;
 
   // Check recent prophecies this month for domain/polarity matching
@@ -245,7 +243,7 @@ export function advanceLoanPayments(state: GameState): GameState {
 
   let resources = state.resources;
   let factions = state.factions;
-  let feedItems: EventFeedItem[] = [];
+  const feedItems: EventFeedItem[] = [];
   let idCounter = state.nextId;
 
   const updatedLoans = loans.map((loan) => {

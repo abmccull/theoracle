@@ -57,13 +57,6 @@ function withFactionAgenda(state: GameState, factionId: FactionId, agenda: "war"
   };
 }
 
-function withSeason(state: GameState, season: "Spring" | "Summer" | "Autumn" | "Winter"): GameState {
-  return {
-    ...state,
-    clock: { ...state.clock, season }
-  };
-}
-
 function withEmbargo(state: GameState, factionId: FactionId, embargoedBy: FactionId): GameState {
   const faction = state.factions[embargoedBy];
   return {
@@ -368,7 +361,7 @@ describe("Economy Trade System", () => {
           priests: [{
             id: "priest-1",
             walkerId: "walker-priest-1",
-            role: "attendant" as any,
+            role: "attendant",
             skill: 50,
             morale: 50,
             range: 3,

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { techDefs, techDefById, buildingDefs } from "@the-oracle/content";
-import type { TechId, TechDef } from "@the-oracle/content";
+import type { TechId } from "@the-oracle/content";
 import { createInitialState } from "../src/state/initialState";
 import { reduceCommand } from "../src/reducers";
 import { runSimulationTick } from "../src/simulation/updateDay";
@@ -19,36 +19,12 @@ function withResearch(state: GameState, research: ResearchState): GameState {
   return { ...state, research };
 }
 
-function withKnowledge(state: GameState, amount: number): GameState {
-  return {
-    ...state,
-    resources: {
-      ...state.resources,
-      knowledge: { ...state.resources.knowledge, amount }
-    }
-  };
-}
-
 function withCompletedTechs(state: GameState, techIds: TechId[]): GameState {
   return withResearch(state, {
     knowledgeAccumulated: 0,
     activeTechProgress: 0,
     completedTechIds: techIds
   });
-}
-
-function withRichResources(state: GameState): GameState {
-  return {
-    ...state,
-    resources: {
-      ...state.resources,
-      gold: { ...state.resources.gold, amount: 50000 },
-      logs: { ...state.resources.logs, amount: 500 },
-      stone: { ...state.resources.stone, amount: 500 },
-      planks: { ...state.resources.planks, amount: 500 },
-      cut_stone: { ...state.resources.cut_stone, amount: 500 }
-    }
-  };
 }
 
 /** Inject a fake building instance directly into state for unit testing selectors. */
@@ -254,7 +230,7 @@ describe("SELECT_RESEARCH command", () => {
   });
 
   it("allows root techs (no prerequisites) from fresh state", () => {
-    let state = createInitialState();
+    const state = createInitialState();
 
     const result = reduceCommand(state, {
       type: "SELECT_RESEARCH",

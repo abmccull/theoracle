@@ -4,8 +4,7 @@ import { createInitialExcavationState } from "../src/state/excavation";
 import { createInitialState } from "../src/state/initialState";
 import { reduceCommand } from "../src/reducers";
 import { runSimulationTick } from "../src/simulation/updateDay";
-import type { GameState } from "../src/state/gameState";
-import type { ExcavationSite, SacredSite } from "../src/state/excavation";
+import type { ExcavationSite } from "../src/state/excavation";
 
 describe("excavation", () => {
   it("generates excavation sites from world seed", () => {

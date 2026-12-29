@@ -153,7 +153,6 @@ export function WorldOverlayPanel({ state }: { state: GameState }) {
               <div className="world-faction-grid">
               {factions.map((faction) => {
                 const rel = summarizeRelations(state, faction.id);
-                const factionAny = faction as any;
                 return (
                   <div key={faction.id} className="faction-row world-faction-card" id={`faction-card-${faction.id}`}>
                     <div className="world-faction-shell">
@@ -179,7 +178,7 @@ export function WorldOverlayPanel({ state }: { state: GameState }) {
                         {faction.currentAgenda === "war" ? (
                           <span className="text-xs text-red">At War</span>
                         ) : null}
-                        {factionAny.embargoActive ? (
+                        {faction.embargoes.length > 0 ? (
                           <span className="text-xs text-red">Embargo Active</span>
                         ) : null}
                         <div className="faction-row-details world-faction-stats" id={`faction-relations-${faction.id}`}>
@@ -187,17 +186,17 @@ export function WorldOverlayPanel({ state }: { state: GameState }) {
                           <span>Debt {faction.debt}</span>
                           <span>Trade {faction.tradeAccess ? "Open" : "Closed"}</span>
                         </div>
-                        {factionAny.memory ? (
+                        {faction.memory ? (
                           <div className="text-xs" style={{ marginTop: 2 }}>
-                            <span className={`faction-trust-badge ${factionAny.memory.trustState}`}>
-                              {factionAny.memory.trustState === "devotion" ? "Devoted" :
-                               factionAny.memory.trustState === "distrust" ? "Distrustful" : "Neutral"}
+                            <span className={`faction-trust-badge ${faction.memory.trustState}`}>
+                              {faction.memory.trustState === "devotion" ? "Devoted" :
+                               faction.memory.trustState === "distrust" ? "Distrustful" : "Neutral"}
                             </span>
-                            {factionAny.memory.consecutiveSuccesses > 0 ? (
-                              <span className="text-dim"> ({factionAny.memory.consecutiveSuccesses} prophecy successes)</span>
+                            {faction.memory.consecutiveSuccesses > 0 ? (
+                              <span className="text-dim"> ({faction.memory.consecutiveSuccesses} prophecy successes)</span>
                             ) : null}
-                            {factionAny.memory.consecutiveFailures > 0 ? (
-                              <span className="text-dim text-red"> ({factionAny.memory.consecutiveFailures} prophecy failures)</span>
+                            {faction.memory.consecutiveFailures > 0 ? (
+                              <span className="text-dim text-red"> ({faction.memory.consecutiveFailures} prophecy failures)</span>
                             ) : null}
                           </div>
                         ) : null}
