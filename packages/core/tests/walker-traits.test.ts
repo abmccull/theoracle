@@ -10,15 +10,12 @@ import {
   advanceWorkerMorale,
 } from "../src/simulation/updateDay";
 import { processFoodConsumption, HUNGER_STARVING_TICKS } from "../src/simulation/food";
-import { advanceWorkerPhases } from "../src/simulation/production";
 import { reduceCommand } from "../src/reducers";
 import { buildingDefs, WALKER_TRAIT_IDS, walkerTraitDefs } from "@the-oracle/content";
 import type {
   BuildingInstance,
-  GameEvent,
   GameState,
   WalkerInstance,
-  WalkerTraitId,
 } from "../src/state/gameState";
 
 // ── Helpers ──
@@ -36,29 +33,6 @@ function makeCustodian(
     state: "idle",
     path: [],
     moveCooldown: 0,
-    experience: 0,
-    skillLevel: 1,
-    morale: 50,
-    ...overrides,
-  };
-}
-
-function makeCarrier(
-  id: string,
-  tile = { x: 10, y: 10 },
-  overrides: Partial<WalkerInstance> = {}
-): WalkerInstance {
-  return {
-    id,
-    role: "carrier",
-    name: `Carrier ${id}`,
-    tile,
-    state: "idle",
-    path: [],
-    moveCooldown: 0,
-    fatigue: 0,
-    haulingSkill: 1,
-    supplyRadius: 5,
     experience: 0,
     skillLevel: 1,
     morale: 50,

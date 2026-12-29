@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildingDefs, resourceDefs } from "@the-oracle/content";
+import { buildingDefs } from "@the-oracle/content";
 import type { ResourceId } from "@the-oracle/content";
 import { processSpoilage } from "../src/simulation/spoilage";
 import { createInitialState } from "../src/state/initialState";
@@ -105,7 +105,6 @@ describe("Resource spoilage system (Sprint 5)", () => {
 
   it("sacred animals decay at ~0.3%/day", () => {
     const initial = 100;
-    const building = makeBuilding("animal_pen", { sacred_animals: initial });
     // animal_pen has spoilageReduction 0.30, so effective rate = 0.003 * 0.30 = 0.0009/day
     // For this test, use a building WITHOUT reduction to verify base rate
     const storehouseBuilding = makeBuilding("kitchen", { sacred_animals: initial });

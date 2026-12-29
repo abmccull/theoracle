@@ -47,7 +47,6 @@ export function advanceDiplomacy(state: GameState): GameState {
   const feedItems: EventFeedItem[] = [];
   let nextFactions = { ...state.factions };
   let nextGold = state.resources.gold.amount;
-  let nextCredibility = 0; // accumulator for pythia prestige changes
 
   // --- Process active treaties ---
   const nextTreaties: Treaty[] = [];

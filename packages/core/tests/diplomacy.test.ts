@@ -4,7 +4,7 @@ import { reduceCommand } from "../src/reducers";
 import { createInitialState } from "../src/state/initialState";
 import { advanceDiplomacy } from "../src/simulation/diplomacy";
 import { advanceRivalStrategies } from "../src/simulation/rivalStrategies";
-import type { GameState, FactionDemand, Treaty } from "../src/state/gameState";
+import type { GameState } from "../src/state/gameState";
 
 function stateWithFavour(state: GameState, factionId: string, favour: number): GameState {
   const faction = state.factions[factionId as keyof typeof state.factions];
@@ -247,7 +247,7 @@ describe("diplomacy", () => {
   });
 
   it("rival strategy assigns strategy and affects state", () => {
-    let state = createInitialState({ seed: "rival-strat-001", originId: "merchant-oracle" });
+    const state = createInitialState({ seed: "rival-strat-001", originId: "merchant-oracle" });
     // Ensure rivals exist
     expect(state.rivalOracles?.roster.length).toBeGreaterThanOrEqual(1);
 

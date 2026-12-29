@@ -95,7 +95,7 @@ export function advanceWorkerPhases(
 
   // Process each walker that is assigned to a production-cycle building
   const updatedWalkers: WalkerInstance[] = [];
-  let buildingsMap = new Map(nextState.buildings.map((b) => [b.id, b]));
+  const buildingsMap = new Map(nextState.buildings.map((b) => [b.id, b]));
   let resources = nextState.resources;
   let grid = nextState.grid;
 

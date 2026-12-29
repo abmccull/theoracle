@@ -4,7 +4,7 @@ import type { TechId } from "@the-oracle/content";
 import { createInitialState } from "../src/state/initialState";
 import { reduceCommand } from "../src/reducers";
 import { computeAdjacencyMultiplier } from "../src/simulation/updateDay";
-import type { BuildingInstance, GameState, ResearchState } from "../src/state/gameState";
+import type { BuildingInstance, GameState } from "../src/state/gameState";
 
 function makeBuildingInstance(
   id: string,

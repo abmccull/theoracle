@@ -109,7 +109,7 @@ export function BottomToolbar({
   onSetTool,
 }: BottomToolbarProps) {
   const [openCategory, setOpenCategory] = useState<string | null>(null);
-  const unlockedSet = new Set<string>(unlockedBuildingIds);
+  const unlockedSet = useMemo(() => new Set<string>(unlockedBuildingIds), [unlockedBuildingIds]);
 
   const goldAmount = resources.gold?.amount ?? 0;
 

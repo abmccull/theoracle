@@ -1,7 +1,7 @@
 import type { DifficultyId, LegendaryConsultationId, OriginId, PythiaArchetypeId, ResourceId, ScenarioId, TechId } from "@the-oracle/content";
 
 import type { BuildingDefId, Coord, FactionId, PlacementTool, TreatyKind } from "../state/gameState";
-import type { EspionageAgentCover, EspionageOperationKind, EspionageAgentStatus } from "../state/espionage";
+import type { EspionageAgentCover, EspionageOperationKind } from "../state/espionage";
 import type { BurdenId } from "../state/lineage";
 
 export type PlaceRoadCommand = {

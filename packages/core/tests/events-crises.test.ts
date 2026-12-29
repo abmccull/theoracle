@@ -8,14 +8,12 @@ import {
   getDisasterProbabilityModifier,
 } from "../src/simulation/eventChains";
 import {
-  advanceFestivals,
   getFestivalStage,
   checkFestivalComplication,
   applyFestivalComplication,
 } from "../src/simulation/festivals";
 import type { ActiveEventChain, ActiveFestival, GameEvent, GameState, Season } from "../src/state/gameState";
 import { eventChainDefs, eventChainDefById } from "@the-oracle/content";
-import type { EventChainDef } from "@the-oracle/content";
 import { getAbsoluteDay } from "../src/simulation/clock";
 
 // ── Helper factories ──
@@ -55,23 +53,6 @@ function makeResolvedChain(defId: string, startDay = 1, resolvedDay = 10): Activ
     ...makeActiveChain(defId, startDay),
     resolved: true,
     resolvedDay,
-  };
-}
-
-function withFestivals(state: GameState, festivals: ActiveFestival[]): GameState {
-  return { ...state, festivals };
-}
-
-function withFactionAtWar(state: GameState): GameState {
-  return {
-    ...state,
-    factions: {
-      ...state.factions,
-      athens: {
-        ...state.factions.athens,
-        activeConflicts: ["sparta"],
-      },
-    },
   };
 }
 
@@ -190,7 +171,6 @@ describe("Events & Crises System", () => {
     it("season_is condition evaluates to true when season matches", () => {
       const base = createInitialState();
       const state = withSeason(base, "Spring");
-      const events: GameEvent[] = [];
 
       // Directly test the condition by checking if flood chain triggers
       // when we set up favorable conditions (Spring + high random chance won't fire
@@ -333,6 +313,7 @@ describe("Events & Crises System", () => {
       expect(stoneOutcome).toBeDefined();
       if (stoneOutcome?.kind === "resource_delta") {
         expect(stoneOutcome.amount).toBeLessThan(0);
+        expect(state.resources.stone.amount + stoneOutcome.amount).toBeLessThan(state.resources.stone.amount);
       }
     });
   });

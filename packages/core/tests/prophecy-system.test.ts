@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { resolveFollowUp, resolveContradictions, createProphecyArc } from "../src/simulation/prophecyArcs";
+import { resolveFollowUp, resolveContradictions } from "../src/simulation/prophecyArcs";
 import {
   generateReinterpretations,
   applyBehaviorShifts,

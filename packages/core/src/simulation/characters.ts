@@ -131,7 +131,7 @@ export function advanceCharacterArcs(state: GameState): GameState {
 
   const feedItems: EventFeedItem[] = [];
   let nextId = state.nextId;
-  let credibilityBonuses: { factionId: string; delta: number }[] = [];
+  const credibilityBonuses: { factionId: string; delta: number }[] = [];
 
   // Track advisor messages for this tick
   const advisorHistory = state.advisorHistory ?? {};

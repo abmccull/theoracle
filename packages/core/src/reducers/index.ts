@@ -1,7 +1,7 @@
-import type { BuildingDefId, TechDef, TechId, WalkerTraitId } from "@the-oracle/content";
+import type { BuildingDefId, TechId, WalkerTraitId } from "@the-oracle/content";
 import { buildingDefs, eventChainDefById, legendaryConsultationDefs, techDefById, techDefs, WALKER_TRAIT_IDS } from "@the-oracle/content";
 
-import type { GameEvent, GameState, Loan, LegendaryConsultationProgress, PatronContract, PriestCouncilBlocId, Treaty, FactionDemand } from "../state/gameState";
+import type { GameEvent, GameState, Loan, LegendaryConsultationProgress, PriestCouncilBlocId, Treaty } from "../state/gameState";
 import { isBuildingUnderConstruction } from "../state/gameState";
 import { canPlaceBuilding, isFootprintAdjacentToRoad } from "../terrain/footprint";
 import { hasDepositInRange } from "../terrain/deposits";
@@ -2529,7 +2529,7 @@ export function reduceCommand(state: GameState, command: GameCommand): { state: 
       switch (command.response) {
         case "accept": {
           // Fulfill demand
-          let goldCost = demand.goldAmount ?? 0;
+          const goldCost = demand.goldAmount ?? 0;
           if (demand.demandType === "tribute" && nextState.resources.gold.amount < goldCost) {
             nextState = nextStateWithEvent(nextState, `Not enough gold to fulfill ${faction.name}'s tribute demand.`);
             return { state: nextState, events };

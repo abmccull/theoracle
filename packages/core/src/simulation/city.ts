@@ -2,7 +2,6 @@ import { buildingDefs } from "@the-oracle/content";
 import type {
   CityProsperity,
   CityTier,
-  FactionId,
   GameEvent,
   GameState,
   OracleImpactEvent

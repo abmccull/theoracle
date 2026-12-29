@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { createInitialState } from "../src/state/initialState";
 import { advanceFestivals, advanceWeather } from "../src/simulation/festivals";
 import type { ActiveFestival, GameState, ResourceId, Season, WeatherCondition } from "../src/state/gameState";
-import { festivalDefs, festivalDefById } from "@the-oracle/content";
+import { festivalDefById } from "@the-oracle/content";
 
 function withMonth(state: GameState, month: number, year = 1): GameState {
   const seasons: Record<number, Season> = {

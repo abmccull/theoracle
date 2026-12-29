@@ -275,7 +275,7 @@ export function OracleOverlayPanel({ state }: { state: GameState }) {
                 {state.pythia.needs.purification > 68 ? (
                   <div className="text-xs text-red">Purification needed — omen reliability -20%</div>
                 ) : null}
-                {(state.pythia.needs as any).food > 50 ? (
+                {state.pythia.needs.food > 50 ? (
                   <div className="text-xs text-red">Pythia hungry — depth capped at Grounded</div>
                 ) : null}
                 <div className="pythia-actions">
@@ -349,32 +349,40 @@ export function OracleOverlayPanel({ state }: { state: GameState }) {
           </div>
 
           {/* Active Prophecy Arcs */}
-          {(state as any).prophecy?.arcs?.filter((a: any) => a.status === "active").length > 0 ? (
+          {(state.prophecyArcs?.arcs.filter((arc) => arc.status === "active").length ?? 0) > 0 ? (
             <div className="sidebar-block oracle-surface-section oracle-panel-card">
               <div className="oracle-card-header">
                 <div className="section-title">Active Prophecy Arcs</div>
                 <span className="oracle-inline-chip">
-                  {(state as any).prophecy.arcs.filter((a: any) => a.status === "active").length} active
+                  {state.prophecyArcs?.arcs.filter((arc) => arc.status === "active").length ?? 0} active
                 </span>
               </div>
-              {(state as any).prophecy.arcs.filter((a: any) => a.status === "active").map((arc: any) => (
-                <div key={arc.id} className="priest-row">
-                  <div className="priest-row-header">
-                    <span className="priest-row-name">{arc.domain} Prophecy Arc</span>
-                    <span className="oracle-inline-chip">{arc.depthBand}</span>
+              {state.prophecyArcs?.arcs.filter((arc) => arc.status === "active").map((arc) => {
+                const pendingFollowUps = arc.followUpObligations.filter((followUp) => !followUp.fulfilled).length;
+                const unresolvedContradictions = (state.prophecyArcs?.contradictions ?? []).filter(
+                  (contradiction) =>
+                    !contradiction.resolved &&
+                    (contradiction.prophecyIdA === arc.rootProphecyId || contradiction.prophecyIdB === arc.rootProphecyId)
+                ).length;
+                return (
+                  <div key={arc.id} className="priest-row">
+                    <div className="priest-row-header">
+                      <span className="priest-row-name">{arc.label}</span>
+                      <span className="oracle-inline-chip">{arc.domain}</span>
+                    </div>
+                    {pendingFollowUps > 0 ? (
+                      <div className="text-xs text-red">
+                        {pendingFollowUps} pending follow-up(s)
+                      </div>
+                    ) : null}
+                    {unresolvedContradictions > 0 ? (
+                      <div className="text-xs text-red">
+                        {unresolvedContradictions} unresolved contradiction(s)
+                      </div>
+                    ) : null}
                   </div>
-                  {arc.followUps?.filter((f: any) => !f.resolved).length > 0 ? (
-                    <div className="text-xs text-red">
-                      {arc.followUps.filter((f: any) => !f.resolved).length} pending follow-up(s)
-                    </div>
-                  ) : null}
-                  {arc.contradictions?.filter((c: any) => !c.resolved).length > 0 ? (
-                    <div className="text-xs text-red">
-                      {arc.contradictions.filter((c: any) => !c.resolved).length} unresolved contradiction(s)
-                    </div>
-                  ) : null}
-                </div>
-              ))}
+                );
+              })}
             </div>
           ) : null}
 

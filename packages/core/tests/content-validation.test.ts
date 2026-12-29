@@ -8,7 +8,7 @@ import {
   techDefs,
   techDefById
 } from "@the-oracle/content";
-import type { ResourceId, TechId, BuildingDefId } from "@the-oracle/content";
+import type { ResourceId, BuildingDefId } from "@the-oracle/content";
 import { validateContentIntegrity } from "@the-oracle/content";
 
 describe("Content Validation", () => {

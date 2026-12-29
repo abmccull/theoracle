@@ -1,32 +1,64 @@
 import {
   OracleRuntime,
   createInitialState,
+  normalizeDifficultyId,
   normalizeOriginId,
+  normalizePythiaArchetypeId,
+  normalizeScenarioId,
+  normalizeStartingRegionId,
   renderGameToText,
+  selectRunSetupDifficultyOptions,
   selectRunSetupOriginOptions,
   selectRunSetupPreview,
+  selectRunSetupPythiaOptions,
+  selectRunSetupScenarioOptions,
+  type DifficultyId,
   type GameCommand,
-  type GameState
+  type GameState,
+  type OriginId,
+  type PythiaArchetypeId,
+  type ScenarioId
 } from "@the-oracle/core";
-import type { OriginId } from "@the-oracle/content";
 import { createPersistenceAdapters, type OracleDesktopBridge } from "./persistence";
 
 const params = new URLSearchParams(window.location.search);
 const seed = params.get("seed") ?? 7;
 const originId = normalizeOriginId(params.get("origin") ?? undefined);
+const scenarioId = normalizeScenarioId(params.get("scenario") ?? undefined);
+const difficultyId = normalizeDifficultyId(params.get("difficulty") ?? undefined);
+const pythiaArchetypeId = normalizePythiaArchetypeId(params.get("pythia") ?? undefined);
+const startingRegionId = normalizeStartingRegionId(params.get("region") ?? undefined);
 export const captureModeEnabled = params.get("capture") === "1" || window.navigator.webdriver === true;
 const { saveRepository } = createPersistenceAdapters();
-const runtime = new OracleRuntime(createInitialState({ seed, originId }), saveRepository);
+const runtime = new OracleRuntime(
+  createInitialState({
+    seed,
+    originId,
+    scenarioId,
+    difficultyId,
+    pythiaArchetypeId,
+    startingRegionId
+  }),
+  saveRepository
+);
 
 export type RunSetupRequest = {
   seed?: number | string;
   originId?: OriginId;
+  scenarioId?: ScenarioId;
+  difficultyId?: DifficultyId;
+  pythiaArchetypeId?: PythiaArchetypeId;
+  startingRegionId?: string;
 };
 
 function updateRunQuery(state: GameState, setupOpen = false) {
   const next = new URLSearchParams(window.location.search);
   next.set("seed", state.worldSeedText);
   next.set("origin", state.originId);
+  next.set("scenario", state.runConfig.scenarioId);
+  next.set("difficulty", state.runConfig.difficultyId);
+  next.set("pythia", state.runConfig.pythiaArchetypeId);
+  next.set("region", state.runConfig.startingRegionId);
   if (setupOpen) {
     next.set("setup", "1");
   } else {
@@ -40,11 +72,18 @@ function updateRunQuery(state: GameState, setupOpen = false) {
 type ResolvedRunSetupRequest = {
   originId: OriginId;
   seed: string;
+  scenarioId: ScenarioId;
+  difficultyId: DifficultyId;
+  pythiaArchetypeId: PythiaArchetypeId;
+  startingRegionId: string;
 };
 
 export type RunDebugContext = ResolvedRunSetupRequest & {
   href: string;
   origins: ReturnType<typeof selectRunSetupOriginOptions>;
+  scenarios: ReturnType<typeof selectRunSetupScenarioOptions>;
+  difficulties: ReturnType<typeof selectRunSetupDifficultyOptions>;
+  pythias: ReturnType<typeof selectRunSetupPythiaOptions>;
   preview: ReturnType<typeof selectRunSetupPreview>;
   query: string;
   setupOpen: boolean;
@@ -53,7 +92,11 @@ export type RunDebugContext = ResolvedRunSetupRequest & {
 function resolveRunSetupRequest(options?: RunSetupRequest, fallbackState: GameState = runtime.getState()): ResolvedRunSetupRequest {
   return {
     seed: String(options?.seed ?? fallbackState.worldSeedText),
-    originId: normalizeOriginId(options?.originId ?? fallbackState.originId)
+    originId: normalizeOriginId(options?.originId ?? fallbackState.originId),
+    scenarioId: normalizeScenarioId(options?.scenarioId ?? fallbackState.runConfig.scenarioId),
+    difficultyId: normalizeDifficultyId(options?.difficultyId ?? fallbackState.runConfig.difficultyId),
+    pythiaArchetypeId: normalizePythiaArchetypeId(options?.pythiaArchetypeId ?? fallbackState.runConfig.pythiaArchetypeId),
+    startingRegionId: normalizeStartingRegionId(options?.startingRegionId ?? fallbackState.runConfig.startingRegionId)
   };
 }
 
@@ -62,6 +105,10 @@ function buildRunQueryString(options?: RunSetupRequest, setupOpen = false, fallb
   const next = new URLSearchParams(window.location.search);
   next.set("seed", resolved.seed);
   next.set("origin", resolved.originId);
+  next.set("scenario", resolved.scenarioId);
+  next.set("difficulty", resolved.difficultyId);
+  next.set("pythia", resolved.pythiaArchetypeId);
+  next.set("region", resolved.startingRegionId);
   if (setupOpen) {
     next.set("setup", "1");
   } else {
@@ -80,8 +127,25 @@ export function getRunDebugContext(options?: RunSetupRequest, setupOpen = false,
     setupOpen,
     query,
     href,
-    preview: selectRunSetupPreview(resolved.seed, resolved.originId),
-    origins: selectRunSetupOriginOptions(resolved.seed)
+    preview: selectRunSetupPreview({
+      seed: resolved.seed,
+      originId: resolved.originId,
+      scenarioId: resolved.scenarioId,
+      difficultyId: resolved.difficultyId,
+      pythiaArchetypeId: resolved.pythiaArchetypeId,
+      startingRegionId: resolved.startingRegionId
+    }),
+    origins: selectRunSetupOriginOptions({
+      seed: resolved.seed,
+      originId: resolved.originId,
+      scenarioId: resolved.scenarioId,
+      difficultyId: resolved.difficultyId,
+      pythiaArchetypeId: resolved.pythiaArchetypeId,
+      startingRegionId: resolved.startingRegionId
+    }),
+    scenarios: selectRunSetupScenarioOptions(),
+    difficulties: selectRunSetupDifficultyOptions(),
+    pythias: selectRunSetupPythiaOptions()
   };
 }
 
@@ -129,14 +193,17 @@ window.__oracleDebug = {
     runtime.dispatch(command);
   },
   startNewRun: (options) => {
-    runtime.dispatch({
-      type: "StartNewRunCommand",
-      seed: options?.seed,
-      originId: options?.originId
-    });
-    updateRunQuery(runtime.getState(), false);
+    startNewRun(options);
   },
-  getRunSetupPreview: (options) => selectRunSetupPreview(options?.seed, options?.originId),
+  getRunSetupPreview: (options) =>
+    selectRunSetupPreview({
+      seed: options?.seed,
+      originId: options?.originId,
+      scenarioId: options?.scenarioId,
+      difficultyId: options?.difficultyId,
+      pythiaArchetypeId: options?.pythiaArchetypeId,
+      startingRegionId: options?.startingRegionId
+    }),
   getRunSetupOrigins: (seedValue) => selectRunSetupOriginOptions(seedValue),
   getRunDebugContext: (options, setupOpen) => getRunDebugContext(options, setupOpen),
   captureFrame: async () => {
@@ -160,7 +227,11 @@ export function startNewRun(options?: RunSetupRequest) {
   runtime.dispatch({
     type: "StartNewRunCommand",
     seed: options?.seed,
-    originId: options?.originId
+    originId: options?.originId,
+    scenarioId: options?.scenarioId,
+    difficultyId: options?.difficultyId,
+    pythiaArchetypeId: options?.pythiaArchetypeId,
+    startingRegionId: options?.startingRegionId
   });
   updateRunQuery(runtime.getState(), false);
   return runtime.getState();

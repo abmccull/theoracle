@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createInitialState } from "../src/state/initialState";
 import { createBuildingAt, runSimulationTick } from "../src/simulation/updateDay";
 import { processFoodConsumption, HUNGER_STARVING_TICKS, STARVING_EFFICIENCY } from "../src/simulation/food";
-import type { GameState, WalkerInstance, BuildingInstance, GameEvent, PriestState } from "../src/state/gameState";
+import type { GameState, WalkerInstance, BuildingInstance, PriestState } from "../src/state/gameState";
 
 // ---------------------------------------------------------------------------
 //  Helpers

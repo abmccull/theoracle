@@ -450,12 +450,13 @@ describe("Economy integration: timber regrowth", () => {
       current = regenResult.state;
     }
 
-    const deposit = current.grid.terrainDeposits?.["10,10"]!;
+    const deposit = current.grid.terrainDeposits?.["10,10"];
+    expect(deposit).toBeDefined();
     // After 120+ days, regrowth stage should be 3 (full tree)
-    expect(deposit.regrowthStage).toBe(3);
+    expect(deposit?.regrowthStage).toBe(3);
     // And yield should have started regenerating (regenPerDay = 0.4)
     // After 10 days past full regrowth: 10 * 0.4 = 4.0
-    expect(deposit.currentYield).toBeGreaterThan(0);
+    expect(deposit?.currentYield).toBeGreaterThan(0);
   });
 
   it("timber regrowth stages advance incrementally: 0 -> 1 -> 2 -> 3", () => {
@@ -699,7 +700,10 @@ describe("Economy integration: deposit depletion event", () => {
       (e) => e.type === "DepositDepleted" && e.tileKey === "15,15"
     );
     expect(depletedEvent).toBeDefined();
-    expect((depletedEvent as any).depositType).toBe("stone");
+    expect(depletedEvent?.type).toBe("DepositDepleted");
+    if (depletedEvent?.type === "DepositDepleted") {
+      expect(depletedEvent.depositType).toBe("stone");
+    }
 
     // Deposit should now have depletedDay set
     expect(result.state.grid.terrainDeposits?.["15,15"]?.depletedDay).toBe(10);
@@ -736,10 +740,10 @@ describe("Economy integration: fertile soil seasonal recovery", () => {
     });
 
     // Regenerate for 1 day
-    let fallowCurrent = { ...fallowState, clock: { ...fallowState.clock, day: 2 } };
+    const fallowCurrent = { ...fallowState, clock: { ...fallowState.clock, day: 2 } };
     const fallowResult = regenerateDeposits(fallowCurrent);
 
-    let activeCurrent = { ...activeState, clock: { ...activeState.clock, day: 2 } };
+    const activeCurrent = { ...activeState, clock: { ...activeState.clock, day: 2 } };
     const activeResult = regenerateDeposits(activeCurrent);
 
     const fallowYield = fallowResult.state.grid.terrainDeposits?.["10,10"]?.currentYield ?? 0;

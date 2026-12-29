@@ -1,5 +1,5 @@
 import { ageDefs, buildingDefs, legendaryConsultationDefs, legendaryConsultationIds, resourceDefs, techDefById } from "@the-oracle/content";
-import type { LegendaryConsultationId, TechId } from "@the-oracle/content";
+import type { LegendaryConsultationId } from "@the-oracle/content";
 
 import type {
   BuildingInstance,

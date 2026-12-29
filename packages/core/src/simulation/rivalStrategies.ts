@@ -2,7 +2,6 @@ import type {
   DomainTag,
   EventFeedItem,
   FactionId,
-  FactionState,
   GameState,
   RivalOraclesState,
   RivalOracleState,
@@ -99,7 +98,7 @@ export function advanceRivalStrategies(state: GameState): GameState {
     // Determine if weakness is known (intel >= 70)
     const weaknessKnown = rival.intel >= 70 || rival.weaknessKnown === true;
 
-    let updatedRival = {
+    const updatedRival = {
       ...rival,
       strategy,
       vulnerabilityDomain: vulnerability,
